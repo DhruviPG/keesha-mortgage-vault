@@ -1,0 +1,72 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-kmv-navy text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+
+            <a href="/" class="text-2xl font-bold tracking-wide">
+                Keesha
+                <span class="text-kmv-gold">Mortgage Vault</span>
+            </a>
+
+            <nav class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+                <a href="/" class="hover:text-kmv-gold transition">Home</a>
+                <a href="/about/" class="hover:text-kmv-gold transition">About</a>
+                <a href="/contact/" class="hover:text-kmv-gold transition">Contact</a>
+                <a href="/portal/" class="hover:text-kmv-gold transition">Client Portal</a>
+                <a href="/broker/" class="hover:text-kmv-gold transition">Broker</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-kmv-navy text-white mt-12">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+
+            <div class="border-b border-gray-500 pb-6 mb-6">
+
+                <h3 class="text-kmv-gold text-lg font-semibold mb-3">
+                    Important Mortgage Information
+                </h3>
+
+                <p class="text-sm leading-6 text-gray-200">
+                    Your home may be repossessed if you do not keep up repayments on your mortgage.
+                </p>
+
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-300">
+
+                <p>
+                    &copy; {% now "Y" %} Keesha Mortgage Vault. All rights reserved.
+                </p>
+
+                <p>Professional Mortgage Services</p>
+
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
